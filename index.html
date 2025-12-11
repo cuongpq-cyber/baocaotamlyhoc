@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyên Khảo: Cấu Trúc Nhân Cách & Cơ Chế Tiềm Thức</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonts: Playfair for Headings, Nutino for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'void': '#050a14',       /* Darker Void */
+                        'surface': '#0f172a',    /* Slate 900 */
+                        'surface-light': '#1e293b', /* Slate 800 */
+                        'gold': '#C5A059',       /* Muted Gold */
+                        'text-main': '#E2E8F0',  /* Slate 200 */
+                        'text-muted': '#94A3B8', /* Slate 400 */
+                        'accent-red': '#F43F5E',
+                        'accent-green': '#10B981',
+                        'accent-blue': '#3B82F6',
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Nunito Sans"', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050a14;
+            color: #E2E8F0;
+            line-height: 1.8; /* Increased line height for readability */
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Typography Enhancements */
+        h1, h2, h3 { letter-spacing: -0.02em; }
+        p { margin-bottom: 1.5rem; }
+        
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            color: #C5A059;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050a14; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+
+        /* Animation Classes */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass-panel h-20 flex items-center border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded bg-gold flex items-center justify-center text-void font-bold text-xl font-serif">P</div>
+                <div class="leading-tight hidden md:block">
+                    <h1 class="font-serif font-bold text-lg text-white tracking-wide">PSYCHO<span class="text-gold">ANALYSIS</span></h1>
+                    <p class="text-[10px] text-text-muted uppercase tracking-widest">Nghiên cứu Hành vi & Nhận thức</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex space-x-10 text-sm font-semibold text-text-muted tracking-wide">
+                <a href="#intro" class="hover:text-gold transition">Dẫn Nhập</a>
+                <a href="#tamquan" class="hover:text-gold transition">Cấu Trúc Tam Quan</a>
+                <a href="#paradox" class="hover:text-gold transition">Nghịch Lý Môi Trường</a>
+                <a href="#mechanism" class="hover:text-gold transition">Cơ Chế Ngũ Uẩn</a>
+                <a href="#neuro" class="hover:text-gold transition">Khoa Học Thần Kinh</a>
+            </div>
+
+            <button class="lg:hidden text-white"><i class="fa-solid fa-bars text-2xl"></i></button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="intro" class="pt-40 pb-24 relative overflow-hidden min-h-screen flex items-center">
+        <!-- Background Bloom -->
+        <div class="absolute top-0 right-[-10%] w-[800px] h-[800px] bg-blue-900/10 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-gold/5 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/20 text-gold text-xs font-bold uppercase tracking-widest mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    Báo cáo Chuyên sâu 2025
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-serif font-bold leading-tight mb-8 text-white">
+                    Giải Mã <span class="italic text-gold">Nhân Cách</span><br/>
+                    & Sự Lệch Lạc Tiềm Thức
+                </h1>
+                <p class="text-xl text-text-muted mb-10 text-justify max-w-2xl leading-relaxed">
+                    Tại sao những đứa trẻ sinh ra trong điều kiện lý tưởng ("ngậm thìa vàng") vẫn có thể phát triển một nhân cách méo mó, ái kỷ và vô cảm? Ngược lại, cơ chế tâm lý nào giúp con người chuyển hóa nghịch cảnh thành lòng trắc ẩn và sự tử tế? <br><br>
+                    Bản báo cáo này tổng hợp kiến thức từ <strong>Tâm lý học Hành vi (Behaviorism)</strong>, <strong>Phân tâm học (Psychoanalysis)</strong> và <strong>Duy thức học Phật giáo</strong> để mổ xẻ tận cùng gốc rễ của "Tam Quan".
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#tamquan" class="px-8 py-4 bg-gold text-void font-bold rounded hover:bg-yellow-600 transition shadow-lg shadow-gold/20">
+                        Bắt đầu Phân tích
+                    </a>
+                    <a href="#mechanism" class="px-8 py-4 border border-white/20 text-white font-bold rounded hover:bg-white/5 transition">
+                        Xem Sơ đồ Tâm thức
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Abstract Data Visual -->
+            <div class="lg:col-span-5 relative fade-in-up" style="animation-delay: 0.2s">
+                <div class="glass-panel p-8 rounded-2xl relative">
+                    <div class="absolute -top-4 -left-4 w-20 h-20 border-t-2 border-l-2 border-gold/30 rounded-tl-3xl"></div>
+                    <div class="absolute -bottom-4 -right-4 w-20 h-20 border-b-2 border-r-2 border-gold/30 rounded-br-3xl"></div>
+                    
+                    <h3 class="font-serif text-2xl text-white mb-6 border-b border-white/10 pb-4">Thống Kê & Nhận Định</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-text-muted">Ảnh hưởng của Tiềm thức (Unconscious)</span>
+                                <span class="text-gold font-bold">90-95%</span>
+                            </div>
+                            <div class="w-full bg-surface-light rounded-full h-2">
+                                <div class="bg-gold h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                            <p class="text-xs text-text-muted mt-2 italic">Theo Sigmund Freud & Carl Jung, phần lớn hành vi được điều khiển bởi những xung năng và niềm tin ẩn giấu.</p>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-text-muted">Tính dẻo thần kinh (Neuroplasticity)</span>
+                                <span class="text-accent-blue font-bold">Suốt đời</span>
+                            </div>
+                            <div class="w-full bg-surface-light rounded-full h-2">
+                                <div class="bg-accent-blue h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-text-muted mt-2 italic">Não bộ có khả năng tái cấu trúc tam quan thông qua trải nghiệm mới và thực hành chánh niệm (Mindfulness).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: DEEP DIVE TAM QUAN -->
+    <section id="tamquan" class="py-24 bg-surface relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-4xl font-serif font-bold text-white mb-6">Giải Phẫu <span class="text-gold">Tam Quan</span> (The Three Views)</h2>
+                <p class="text-lg text-text-muted">
+                    Tam quan không chỉ là "quan điểm", mà là <strong>Hệ Điều Hành Cốt Lõi (Core Operating System)</strong> của não bộ. Nó là bộ lọc quyết định cách chúng ta tiếp nhận thông tin (Input) và cách chúng ta phản ứng (Output). Tam quan bị méo mó sẽ dẫn đến hiện tượng "Mù nhận thức" (Cognitive Blindness).
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- CARD 1: WORLDVIEW -->
+                <div class="glass-panel p-8 rounded-xl hover:border-gold/30 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-surface-light flex items-center justify-center text-2xl text-gold mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-earth-americas"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif text-white mb-4 group-hover:text-gold transition">1. Thế Giới Quan <br><span class="text-sm font-sans text-text-muted font-normal">(Worldview / Weltanschauung)</span></h3>
+                    
+                    <div class="space-y-4 text-text-muted text-sm text-justify">
+                        <p>
+                            Đây là bản đồ nhận thức về thực tại. Nó được hình thành sớm nhất (0-7 tuổi) thông qua quan sát cách cha mẹ tương tác với thế giới.
+                        </p>
+                        <div class="border-l-2 border-gold/50 pl-4 py-1">
+                            <strong class="text-white block mb-1">Cơ chế tâm lý:</strong>
+                            Liên quan mật thiết đến <em>Thuyết Gắn Kết (Attachment Theory)</em>. Nếu đứa trẻ không có sự gắn kết an toàn, nó sẽ nhìn thế giới như một nơi đầy đe dọa và hỗn loạn.
+                        </div>
+                        <ul class="space-y-2 mt-4">
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-xmark text-accent-red mt-1"></i>
+                                <span><strong>Lệch lạc:</strong> "Thế giới là chiến trường, mạnh được yếu thua." (Chủ nghĩa Darwin xã hội cực đoan).</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-check text-accent-green mt-1"></i>
+                                <span><strong>Chuẩn mực:</strong> "Thế giới vận hành theo quy luật Nhân-Quả và Duyên khởi. Mọi sự vật đều tương liên."</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CARD 2: LIFE VIEW -->
+                <div class="glass-panel p-8 rounded-xl hover:border-gold/30 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-surface-light flex items-center justify-center text-2xl text-gold mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif text-white mb-4 group-hover:text-gold transition">2. Nhân Sinh Quan <br><span class="text-sm font-sans text-text-muted font-normal">(Life View / Identity)</span></h3>
+                    
+                    <div class="space-y-4 text-text-muted text-sm text-justify">
+                        <p>
+                            Định nghĩa về "Cái Tôi" (Ego) và mục đích sống. Trả lời câu hỏi: "Tôi là ai trong xã hội này?".
+                        </p>
+                        <div class="border-l-2 border-gold/50 pl-4 py-1">
+                            <strong class="text-white block mb-1">Cơ chế tâm lý:</strong>
+                            Liên quan đến <em>Thuyết Tự Xác định (Self-Determination Theory)</em>. Nếu nhu cầu về năng lực và sự kết nối không được đáp ứng, cái tôi sẽ phát triển lệch lạc để bù đắp (Compensatory Narcissism).
+                        </div>
+                        <ul class="space-y-2 mt-4">
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-xmark text-accent-red mt-1"></i>
+                                <span><strong>Lệch lạc:</strong> Ái kỷ (Narcissism). Coi bản thân là trung tâm vũ trụ, người khác là công cụ phục vụ.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-check text-accent-green mt-1"></i>
+                                <span><strong>Chuẩn mực:</strong> Vị tha. Hiểu rõ giá trị bản thân nằm ở sự cống hiến và trách nhiệm xã hội.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CARD 3: VALUES -->
+                <div class="glass-panel p-8 rounded-xl hover:border-gold/30 transition duration-300 group">
+                    <div class="w-14 h-14 rounded-lg bg-surface-light flex items-center justify-center text-2xl text-gold mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif text-white mb-4 group-hover:text-gold transition">3. Giá Trị Quan <br><span class="text-sm font-sans text-text-muted font-normal">(Core Values / Ethics)</span></h3>
+                    
+                    <div class="space-y-4 text-text-muted text-sm text-justify">
+                        <p>
+                            Hệ thống đo lường ưu tiên. Khi có xung đột lợi ích, giá trị quan sẽ quyết định hành động.
+                        </p>
+                        <div class="border-l-2 border-gold/50 pl-4 py-1">
+                            <strong class="text-white block mb-1">Cơ chế tâm lý:</strong>
+                            Dựa trên hệ thống khen thưởng (Dopamine). Nếu trẻ được khen ngợi vì vẻ bề ngoài/tiền bạc thay vì nỗ lực/sự trung thực, não bộ sẽ khắc ghi giá trị đó là tối thượng.
+                        </div>
+                        <ul class="space-y-2 mt-4">
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-xmark text-accent-red mt-1"></i>
+                                <span><strong>Lệch lạc:</strong> Chủ nghĩa duy vật (Materialism). Tiền bạc > Danh dự. Hiệu quả > Đạo đức.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <i class="fa-solid fa-circle-check text-accent-green mt-1"></i>
+                                <span><strong>Chuẩn mực:</strong> Chân-Thiện-Mỹ. Đặt sự liêm chính và an lạc nội tâm lên trên lợi ích ngắn hạn.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PARADOX - DEEP ANALYSIS -->
+    <section id="paradox" class="py-24 bg-void relative">
+        <!-- Decoration lines -->
+        <div class="absolute left-0 top-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-serif font-bold text-white mb-16 text-center">Nghịch Lý Môi Trường:<br/> <span class="text-gold italic">Affluent Neglect vs. Resilience</span></h2>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Case A -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-red-600 to-pink-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative bg-surface p-10 rounded-2xl border border-white/5 h-full">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="bg-red-500/10 p-3 rounded-full text-red-500 text-2xl"><i class="fa-solid fa-gem"></i></div>
+                            <h3 class="text-2xl font-bold text-white">Nghịch Lý "Nhung Lụa"</h3>
+                        </div>
+                        <p class="text-text-muted mb-6 text-justify drop-cap">
+                            Tại sao trẻ em sinh ra trong gia đình giàu có lại dễ mắc các bệnh tâm lý và hành vi lệch lạc? Thuật ngữ chuyên môn gọi là <strong>"Affluent Neglect" (Sự bỏ bê trong nhung lụa)</strong>.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-void p-5 rounded-lg border-l-4 border-red-500">
+                                <h4 class="text-white font-bold mb-2 text-sm uppercase">1. Sự thiếu hụt cấu trúc (Structural Deficit)</h4>
+                                <p class="text-sm text-text-muted">Khi mọi nhu cầu được đáp ứng quá dễ dàng (Instant Gratification), cơ chế "trì hoãn sự sung sướng" (Delayed Gratification) không được rèn luyện. Vỏ não trước trán (Prefrontal Cortex) - nơi kiểm soát xung động - kém phát triển.</p>
+                            </div>
+                            <div class="bg-void p-5 rounded-lg border-l-4 border-red-500">
+                                <h4 class="text-white font-bold mb-2 text-sm uppercase">2. Sự thay thế cảm xúc</h4>
+                                <p class="text-sm text-text-muted">Cha mẹ dùng vật chất để bù đắp cho thời gian vắng mặt. Đứa trẻ học được rằng tình yêu là một giao dịch thương mại. Điều này dẫn đến sự trống rỗng nội tâm và xu hướng tìm kiếm kích thích mạnh (ma túy, đua xe, bạo lực) để cảm thấy "đang sống".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case B -->
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div class="relative bg-surface p-10 rounded-2xl border border-white/5 h-full">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="bg-emerald-500/10 p-3 rounded-full text-emerald-500 text-2xl"><i class="fa-solid fa-tree"></i></div>
+                            <h3 class="text-2xl font-bold text-white">Nghịch Lý "Nghịch Cảnh"</h3>
+                        </div>
+                        <p class="text-text-muted mb-6 text-justify drop-cap">
+                            Tại sao từ bùn lầy lại nở ra hoa sen? Tâm lý học gọi đây là <strong>"Khả năng phục hồi" (Resilience)</strong> và tính chất <strong>"Phản khuy nhược" (Antifragile)</strong>.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-void p-5 rounded-lg border-l-4 border-emerald-500">
+                                <h4 class="text-white font-bold mb-2 text-sm uppercase">1. Kích hoạt cơ chế sinh tồn</h4>
+                                <p class="text-sm text-text-muted">Khó khăn buộc não bộ phải giải quyết vấn đề thực tế (Problem-solving). Điều này tôi luyện ý chí (Hành uẩn) và khả năng chịu đựng áp lực (Stress Tolerance).</p>
+                            </div>
+                            <div class="bg-void p-5 rounded-lg border-l-4 border-emerald-500">
+                                <h4 class="text-white font-bold mb-2 text-sm uppercase">2. Thấu cảm từ nỗi đau</h4>
+                                <p class="text-sm text-text-muted">Người từng trải qua nỗi đau (Khổ đế) dễ dàng thấu hiểu và đồng cảm với nỗi đau của người khác. Đây là nền tảng của lòng trắc ẩn (Compassion) - đỉnh cao của trí tuệ cảm xúc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scientific Evidence Box -->
+            <div class="mt-16 bg-surface-light/50 p-8 rounded-2xl border border-white/10">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="md:w-1/2">
+                        <h4 class="font-serif text-xl text-gold mb-4">Mô Hình Sinh Học: Gen Hoa Lan & Bồ Công Anh</h4>
+                        <p class="text-sm text-text-muted text-justify mb-4">
+                            Nghiên cứu của Dr. Thomas Boyce (ĐH California) cho thấy sự tương tác giữa Gen và Môi trường (GxE Interaction):
+                        </p>
+                        <ul class="text-sm space-y-3 text-gray-300">
+                            <li><strong class="text-yellow-500">Gen Bồ Công Anh:</strong> Ít nhạy cảm, phát triển ổn định bất kể môi trường.</li>
+                            <li><strong class="text-purple-500">Gen Hoa Lan:</strong> Cực kỳ nhạy cảm (High Sensory Processing Sensitivity). Trong môi trường độc hại, chúng héo hon nhanh chóng. Nhưng trong môi trường nuôi dưỡng tốt, chúng phát triển vượt trội, sáng tạo và thành công hơn cả Bồ Công Anh.</li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 w-full h-64">
+                         <canvas id="geneticsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MECHANISM (NGŨ UẨN) -->
+    <section id="mechanism" class="py-24 bg-surface relative overflow-hidden">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgNDBMMDQwbTAgMEwwIDBtMCAwTCA0MCA0MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZ3JpZCkiLz48L3N2Zz4=')] opacity-20 pointer-events-none"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl font-serif font-bold text-white mb-8 text-center">Cơ Chế Vận Hành: <span class="text-gold">Ngũ Uẩn & Dòng Tâm Thức</span></h2>
+            <p class="text-center text-text-muted max-w-3xl mx-auto mb-16">
+                Để sửa đổi nhân cách, ta phải hiểu quy trình "lắp ráp" nên một suy nghĩ. Duy thức học (Yogacara) cung cấp mô hình chính xác nhất về quy trình này. Đây là vòng lặp liên tục kiến tạo nên thực tại chủ quan của mỗi người.
+            </p>
+
+            <!-- Flow Chart Container -->
+            <div class="relative">
+                <!-- Connector Line Desktop -->
+                <div class="hidden xl:block absolute top-[50px] left-0 w-full h-1 bg-gradient-to-r from-blue-900 via-gold to-purple-900 z-0"></div>
+
+                <div class="grid xl:grid-cols-5 gap-6">
+                    <!-- Step 1: SAC -->
+                    <div class="glass-panel p-6 rounded-xl border-t-4 border-blue-500 relative hover:-translate-y-2 transition duration-300">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-surface rounded-full border-4 border-blue-500 flex items-center justify-center text-xl font-bold text-white z-10">1</div>
+                        <h3 class="mt-8 text-center font-bold text-blue-400 text-xl mb-2">SẮC (Form)</h3>
+                        <p class="text-xs text-center text-gray-400 uppercase tracking-widest mb-4">Input / Dữ liệu thô</p>
+                        <p class="text-sm text-text-muted text-justify">
+                            Sự tiếp xúc giữa Giác quan (Căn) và Đối tượng (Trần). Ví dụ: Mắt thấy xe sang, tai nghe lời chê bai. Đây là yếu tố khách quan duy nhất trong quy trình.
+                        </p>
+                    </div>
+
+                    <!-- Step 2: THO -->
+                    <div class="glass-panel p-6 rounded-xl border-t-4 border-teal-500 relative hover:-translate-y-2 transition duration-300">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-surface rounded-full border-4 border-teal-500 flex items-center justify-center text-xl font-bold text-white z-10">2</div>
+                        <h3 class="mt-8 text-center font-bold text-teal-400 text-xl mb-2">THỌ (Feeling)</h3>
+                        <p class="text-xs text-center text-gray-400 uppercase tracking-widest mb-4">Cảm giác sơ khởi</p>
+                        <p class="text-sm text-text-muted text-justify">
+                            Phản ứng sinh lý tức thì: Dễ chịu (Lạc thọ), Khó chịu (Khổ thọ), hoặc Trung tính. <br><strong>Nguy hiểm:</strong> Người được nuông chiều quá mức sẽ nghiện "Lạc thọ" và không chịu nổi "Khổ thọ".
+                        </p>
+                    </div>
+
+                    <!-- Step 3: TUONG -->
+                    <div class="glass-panel p-6 rounded-xl border-t-4 border-gold relative hover:-translate-y-2 transition duration-300 bg-gold/5">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-surface rounded-full border-4 border-gold flex items-center justify-center text-xl font-bold text-white z-10 shadow-[0_0_20px_rgba(197,160,89,0.5)]">3</div>
+                        <h3 class="mt-8 text-center font-bold text-gold text-xl mb-2">TƯỞNG (Perception)</h3>
+                        <p class="text-xs text-center text-gray-400 uppercase tracking-widest mb-4">Tri giác / Phán xét</p>
+                        <p class="text-sm text-text-muted text-justify">
+                            <strong>Trọng tâm của Tam Quan.</strong> Não bộ truy xuất ký ức để "dán nhãn" sự việc. <br>Ví dụ: Thấy người nghèo -> Tưởng: "Họ lười biếng" (Thiên kiến) HOẶC "Họ thiếu may mắn" (Thấu cảm). Đây là nơi sự lệch lạc biểu hiện rõ nhất.
+                        </p>
+                    </div>
+
+                    <!-- Step 4: HANH -->
+                    <div class="glass-panel p-6 rounded-xl border-t-4 border-orange-500 relative hover:-translate-y-2 transition duration-300">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-surface rounded-full border-4 border-orange-500 flex items-center justify-center text-xl font-bold text-white z-10">4</div>
+                        <h3 class="mt-8 text-center font-bold text-orange-400 text-xl mb-2">HÀNH (Volition)</h3>
+                        <p class="text-xs text-center text-gray-400 uppercase tracking-widest mb-4">Phản ứng / Tạo Nghiệp</p>
+                        <p class="text-sm text-text-muted text-justify">
+                            Quyết định hành động dựa trên Tưởng. <br>Tâm lý học hành vi gọi là "Phản ứng có điều kiện". Hành động lặp đi lặp lại sẽ tạo thành rãnh mòn thần kinh (Thói quen).
+                        </p>
+                    </div>
+
+                    <!-- Step 5: THUC -->
+                    <div class="glass-panel p-6 rounded-xl border-t-4 border-purple-500 relative hover:-translate-y-2 transition duration-300">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 bg-surface rounded-full border-4 border-purple-500 flex items-center justify-center text-xl font-bold text-white z-10">5</div>
+                        <h3 class="mt-8 text-center font-bold text-purple-400 text-xl mb-2">THỨC (Consciousness)</h3>
+                        <p class="text-xs text-center text-gray-400 uppercase tracking-widest mb-4">Kho chứa A-lại-da</p>
+                        <p class="text-sm text-text-muted text-justify">
+                            Kết quả của hành động được "ghi lại" vào Tàng thức (Storehouse Consciousness) dưới dạng hạt giống (Chủng tử). Nó nằm đó, chờ điều kiện thích hợp để nảy mầm và chi phối lại bước 3 (Tưởng) trong tương lai.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SOLUTION (NEUROPLASTICITY) -->
+    <section id="neuro" class="py-24 bg-void">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl font-serif font-bold text-white mb-6">Kiến Tạo Lại Tam Quan:<br/><span class="text-gold italic">Từ Khoa Học Đến Thực Hành</span></h2>
+                <p class="text-text-muted mb-8 text-justify leading-relaxed">
+                    Tin vui là não bộ có tính dẻo (Neuroplasticity). Chúng ta không bị giam cầm vĩnh viễn trong những tổn thương tuổi thơ hay sự nuông chiều sai lệch. Quá trình thay đổi nhân cách thực chất là quá trình "viết lại mã nguồn" (Reprogramming) của Tiềm thức.
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Method 1 -->
+                    <details class="group glass-panel rounded-lg open:bg-surface-light transition duration-300">
+                        <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+                            <span class="font-bold text-white text-lg flex items-center"><i class="fa-solid fa-eye text-gold mr-4 w-6"></i>Chánh Niệm (Mindfulness Awareness)</span>
+                            <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="p-5 text-text-muted text-sm border-t border-white/5 ml-14 text-justify">
+                            <strong class="text-gold block mb-2">Cơ chế:</strong> Tạo ra một "khoảng hở" (Gap) giữa Tác nhân kích thích (Sắc) và Phản ứng (Hành).<br>
+                            Trong khoảng hở đó, ta dùng Ý thức để quan sát "Tưởng" đang diễn ra. Thay vì phản ứng tự động theo thói quen cũ (ví dụ: giận dữ khi bị chê), ta nhận diện cảm xúc và chọn cách phản ứng mới. Lặp lại điều này sẽ làm teo mòn các rãnh thần kinh cũ.
+                        </div>
+                    </details>
+
+                    <!-- Method 2 -->
+                    <details class="group glass-panel rounded-lg open:bg-surface-light transition duration-300">
+                        <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+                            <span class="font-bold text-white text-lg flex items-center"><i class="fa-solid fa-pen-nib text-gold mr-4 w-6"></i>Tái Khung Nhận Thức (Cognitive Reframing)</span>
+                            <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="p-5 text-text-muted text-sm border-t border-white/5 ml-14 text-justify">
+                            <strong class="text-gold block mb-2">Cơ chế:</strong> Thay đổi ý nghĩa của sự kiện lưu trong bộ nhớ.<br>
+                            Kỹ thuật CBT (Cognitive Behavioral Therapy) giúp ta đặt lại câu hỏi cho những niềm tin cốt lõi lệch lạc. Ví dụ: Thay niềm tin "Mình là nạn nhân của hoàn cảnh" bằng "Nghịch cảnh này là bài tập để mình mạnh mẽ hơn".
+                        </div>
+                    </details>
+
+                    <!-- Method 3 -->
+                    <details class="group glass-panel rounded-lg open:bg-surface-light transition duration-300">
+                        <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
+                            <span class="font-bold text-white text-lg flex items-center"><i class="fa-solid fa-users-rays text-gold mr-4 w-6"></i>Thay Đổi Môi Trường (Environmental Design)</span>
+                            <i class="fa-solid fa-chevron-down text-gray-500 group-open:rotate-180 transition"></i>
+                        </summary>
+                        <div class="p-5 text-text-muted text-sm border-t border-white/5 ml-14 text-justify">
+                            <strong class="text-gold block mb-2">Cơ chế:</strong> Thẩm thấu vô thức.<br>
+                            Vì con người là sinh vật xã hội, chúng ta vô thức mô phỏng hành vi của những người xung quanh (Tế bào thần kinh gương - Mirror Neurons). Muốn đổi tam quan, hãy chủ động tiếp xúc với những người có nhân cách lớn ("Gần đèn thì sáng").
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Visualization -->
+            <div class="relative mt-12 lg:mt-0">
+                <div class="glass-panel p-6 rounded-2xl border border-white/10">
+                    <h3 class="text-center font-bold text-white mb-4">Tiến trình Chuyển hóa Nhân cách</h3>
+                    <div class="h-[350px] w-full">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-xs text-center text-text-muted italic">
+                        Khi Năng lực Tự chủ (Agency/Ý chí tu tập) tăng lên, sự chi phối của Môi trường và Gen (Nghiệp cũ) sẽ giảm xuống. Chúng ta trở thành kiến trúc sư cho cuộc đời mình.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/5 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gold/5 blur-[100px] opacity-20 pointer-events-none"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <i class="fa-solid fa-infinity text-4xl text-gold mb-6 opacity-80"></i>
+            <h3 class="text-white font-serif font-bold text-2xl mb-4">"Vạn pháp duy tâm tạo"</h3>
+            <p class="text-text-muted max-w-2xl mx-auto mb-10 text-sm">
+                Nhân cách không phải là định mệnh. Nó là một tác phẩm nghệ thuật được điêu khắc từng giây từng phút bởi chính nhận thức và phản ứng của bạn ngay trong khoảnh khắc này.
+            </p>
+            <div class="text-xs text-gray-600">
+                © 2025 Deep Psychology Research Project. <br>Tổng hợp từ nghiên cứu của Freud, Jung, Skinner & Duy thức học.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        // --- NavBar Scroll Effect ---
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-void/90', 'shadow-lg');
+                nav.classList.remove('h-20');
+                nav.classList.add('h-16');
+            } else {
+                nav.classList.remove('bg-void/90', 'shadow-lg');
+                nav.classList.remove('h-16');
+                nav.classList.add('h-20');
+            }
+        });
+
+        // --- Charts ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Genetics Chart
+            const ctxGen = document.getElementById('geneticsChart').getContext('2d');
+            new Chart(ctxGen, {
+                type: 'line',
+                data: {
+                    labels: ['Môi trường Độc hại', 'Trung Bình', 'Môi trường Nuôi dưỡng'],
+                    datasets: [
+                        {
+                            label: 'Gen Hoa Lan (Nhạy Cảm)',
+                            data: [10, 45, 95], 
+                            borderColor: '#d8b4fe', // Light Purple
+                            backgroundColor: 'rgba(216, 180, 254, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.3,
+                            fill: true,
+                            pointRadius: 6
+                        },
+                        {
+                            label: 'Gen Bồ Công Anh (Ổn Định)',
+                            data: [45, 50, 55], 
+                            borderColor: '#C5A059', // Gold
+                            borderWidth: 3,
+                            tension: 0.3,
+                            fill: false,
+                            borderDash: [5, 5],
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8' } },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Chất lượng Nhân cách / Sức khỏe', color: '#64748b' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Growth Chart
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['0', '10', '20', '30', '40', '50', '60+'],
+                    datasets: [
+                        {
+                            label: 'Ảnh hưởng Tiềm thức/Môi trường',
+                            data: [100, 90, 70, 50, 30, 20, 10],
+                            borderColor: '#475569',
+                            backgroundColor: 'rgba(71, 85, 105, 0.2)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Năng lực Tự chủ (Agency)',
+                            data: [0, 10, 30, 50, 70, 80, 90],
+                            borderColor: '#10B981', // Emerald
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8' } }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Tỷ lệ chi phối hành vi (%)', color: '#64748b' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' },
+                            title: { display: true, text: 'Độ tuổi', color: '#64748b' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
